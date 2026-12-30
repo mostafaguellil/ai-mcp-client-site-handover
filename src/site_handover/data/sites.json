@@ -1,0 +1,114 @@
+{
+  "sites": [
+    {
+      "id": "northline-marais",
+      "client": "Northline Retail",
+      "site_name": "Marais Pop-up",
+      "city": "Paris",
+      "address": "18 Rue des Archives, 75004 Paris",
+      "controller": "unifi",
+      "status": "attention",
+      "summary": "Temporary retail pop-up with staff Wi-Fi, guest Wi-Fi, and a card terminal VLAN.",
+      "topology": "Internet router -> UniFi gateway -> PoE switch -> 2 access points and 1 POS terminal.",
+      "vlans": [
+        {"id": 10, "name": "Staff", "subnet": "10.40.10.0/24", "purpose": "Staff laptops and handheld scanners"},
+        {"id": 20, "name": "Guest", "subnet": "10.40.20.0/24", "purpose": "Visitor Wi-Fi, isolated from POS"},
+        {"id": 30, "name": "POS", "subnet": "10.40.30.0/24", "purpose": "Card terminal and receipt printer"}
+      ],
+      "ssids": [
+        {"name": "Northline-Staff", "vlan_id": 10, "security": "WPA2-Enterprise", "notes": "Staff only"},
+        {"name": "Northline-Guest", "vlan_id": 20, "security": "WPA2-PSK", "notes": "Client isolation enabled"}
+      ],
+      "devices": [
+        {"name": "gw-marais", "role": "gateway", "model": "UniFi Cloud Gateway", "management_ip": "10.40.10.1"},
+        {"name": "sw-marais", "role": "switch", "model": "UniFi Switch Lite 8 PoE", "management_ip": "10.40.10.2"},
+        {"name": "ap-front", "role": "access-point", "model": "UniFi U6+", "management_ip": "10.40.10.11"},
+        {"name": "ap-stock", "role": "access-point", "model": "UniFi U6+", "management_ip": "10.40.10.12"}
+      ],
+      "open_issues": [
+        "Guest Wi-Fi drops for about two minutes after 18:00.",
+        "POS printer has no reserved DHCP lease yet."
+      ],
+      "checklist": [
+        {"item": "Adopt gateway, switch, and both access points", "done": true, "owner": "Network"},
+        {"item": "Confirm guest VLAN cannot reach the POS VLAN", "done": true, "owner": "Network"},
+        {"item": "Reproduce the 18:00 guest Wi-Fi drop", "done": false, "owner": "Network"},
+        {"item": "Reserve a DHCP lease for the POS printer", "done": false, "owner": "Site lead"},
+        {"item": "Hand the client a one-page Wi-Fi and support sheet", "done": false, "owner": "Project lead"}
+      ]
+    },
+    {
+      "id": "atelier-lumiere-lyon",
+      "client": "Atelier Lumiere",
+      "site_name": "Lyon Showroom",
+      "city": "Lyon",
+      "address": "42 Quai Saint-Vincent, 69001 Lyon",
+      "controller": "omada",
+      "status": "ready",
+      "summary": "Three-floor lighting showroom managed by one Omada controller.",
+      "topology": "Internet router -> core switch -> Omada controller host and PoE access switches -> one access point per floor.",
+      "vlans": [
+        {"id": 10, "name": "Office", "subnet": "10.52.10.0/24", "purpose": "Showroom PCs and printers"},
+        {"id": 20, "name": "Guest", "subnet": "10.52.20.0/24", "purpose": "Visitor Wi-Fi"},
+        {"id": 40, "name": "Lighting", "subnet": "10.52.40.0/24", "purpose": "Lighting controllers, no internet"}
+      ],
+      "ssids": [
+        {"name": "Lumiere-Office", "vlan_id": 10, "security": "WPA2-PSK", "notes": "Staff devices"},
+        {"name": "Lumiere-Guest", "vlan_id": 20, "security": "WPA2-PSK", "notes": "Captive portal disabled for the demo"}
+      ],
+      "devices": [
+        {"name": "ctl-lyon", "role": "controller", "model": "Omada Software Controller", "management_ip": "10.52.10.10"},
+        {"name": "sw-core", "role": "switch", "model": "Omada SG2210MP", "management_ip": "10.52.10.2"},
+        {"name": "ap-rdc", "role": "access-point", "model": "Omada EAP650", "management_ip": "10.52.10.21"},
+        {"name": "ap-1", "role": "access-point", "model": "Omada EAP650", "management_ip": "10.52.10.22"},
+        {"name": "ap-2", "role": "access-point", "model": "Omada EAP650", "management_ip": "10.52.10.23"}
+      ],
+      "open_issues": [],
+      "checklist": [
+        {"item": "Adopt all three access points", "done": true, "owner": "Network"},
+        {"item": "Confirm lighting VLAN has no default route", "done": true, "owner": "Network"},
+        {"item": "Export the Omada backup", "done": true, "owner": "Network"},
+        {"item": "Walk the client through controller login and AP status", "done": true, "owner": "Project lead"}
+      ]
+    },
+    {
+      "id": "harbor-clinic-nantes",
+      "client": "Harbor Clinic",
+      "site_name": "Nantes Practice",
+      "city": "Nantes",
+      "address": "7 Boulevard de l'Estuaire, 44000 Nantes",
+      "controller": "fortigate",
+      "status": "blocked",
+      "summary": "Small clinic with a FortiGate edge, Omada Wi-Fi, and a separate clinical VLAN.",
+      "topology": "Primary WAN and backup 4G -> FortiGate -> core switch -> Omada access points and clinic workstations.",
+      "vlans": [
+        {"id": 10, "name": "Clinical", "subnet": "10.66.10.0/24", "purpose": "Clinical workstations and printers"},
+        {"id": 20, "name": "Staff", "subnet": "10.66.20.0/24", "purpose": "Staff phones and admin PCs"},
+        {"id": 30, "name": "Guest", "subnet": "10.66.30.0/24", "purpose": "Patient Wi-Fi"},
+        {"id": 99, "name": "Management", "subnet": "10.66.99.0/24", "purpose": "Firewall, switch, and AP management"}
+      ],
+      "ssids": [
+        {"name": "Harbor-Staff", "vlan_id": 20, "security": "WPA2-Enterprise", "notes": "Staff only"},
+        {"name": "Harbor-Guest", "vlan_id": 30, "security": "WPA2-PSK", "notes": "Internet only"}
+      ],
+      "devices": [
+        {"name": "fw-nantes", "role": "firewall", "model": "FortiGate 40F", "management_ip": "10.66.99.1"},
+        {"name": "sw-nantes", "role": "switch", "model": "Omada SG2210MP", "management_ip": "10.66.99.2"},
+        {"name": "ctl-nantes", "role": "controller", "model": "Omada Software Controller", "management_ip": "10.66.99.10"},
+        {"name": "ap-waiting", "role": "access-point", "model": "Omada EAP653", "management_ip": "10.66.99.21"},
+        {"name": "ap-consult", "role": "access-point", "model": "Omada EAP653", "management_ip": "10.66.99.22"}
+      ],
+      "open_issues": [
+        "Backup 4G failover has not been tested.",
+        "Clinical VLAN policy still allows staff printers, pending client confirmation."
+      ],
+      "checklist": [
+        {"item": "Confirm primary WAN and firewall policies", "done": true, "owner": "Network"},
+        {"item": "Adopt both access points", "done": true, "owner": "Network"},
+        {"item": "Test backup 4G failover", "done": false, "owner": "Network"},
+        {"item": "Get written confirmation for the clinical printer rule", "done": false, "owner": "Project lead"},
+        {"item": "Schedule the client handover", "done": false, "owner": "Project lead"}
+      ]
+    }
+  ]
+}

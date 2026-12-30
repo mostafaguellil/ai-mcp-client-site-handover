@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "client-site-handover": {
+      "command": "/absolute/path/to/ai-mcp-client-site-handover/.venv/bin/site-handover"
+    }
+  }
+}
