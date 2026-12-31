@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="topo-title topo-desc">
+  <title id="topo-title">Marais Pop-up network topology</title>
+  <desc id="topo-desc">Northline Retail Marais Pop-up: internet router to UniFi gateway, PoE switch, two access points, and a POS terminal. Staff, guest, and POS VLANs stay separated.</desc>
+  <rect width="960" height="520" fill="#f7f6f3"/>
+  <text x="40" y="42" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="650">Marais Pop-up topology</text>
+  <text x="40" y="68" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Northline Retail · Paris · UniFi · status attention. This is the record Claude used in the handover screenshot.</text>
+
+  <rect x="370" y="96" width="220" height="64" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="480" y="124" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650">Internet router</text>
+  <text x="480" y="144" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">WAN</text>
+  <path d="M480 160 V188" stroke="#6b6560" stroke-width="1.6"/>
+  <polygon points="480,196 475,186 485,186" fill="#6b6560"/>
+
+  <rect x="340" y="196" width="280" height="72" rx="10" fill="#1f2933"/>
+  <text x="480" y="226" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650">UniFi Cloud Gateway</text>
+  <text x="480" y="248" text-anchor="middle" fill="#d5dbe1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">gw-marais · 10.40.10.1</text>
+  <path d="M480 268 V296" stroke="#6b6560" stroke-width="1.6"/>
+  <polygon points="480,304 475,294 485,294" fill="#6b6560"/>
+
+  <rect x="330" y="304" width="300" height="72" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="480" y="334" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650">UniFi Switch Lite 8 PoE</text>
+  <text x="480" y="356" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">sw-marais · 10.40.10.2</text>
+
+  <path d="M380 376 V404 H170 V428" stroke="#6b6560" stroke-width="1.6" fill="none"/>
+  <path d="M430 376 V428" stroke="#6b6560" stroke-width="1.6"/>
+  <path d="M530 376 V428" stroke="#6b6560" stroke-width="1.6"/>
+  <path d="M580 376 V404 H790 V428" stroke="#6b6560" stroke-width="1.6" fill="none"/>
+  <polygon points="170,428 165,418 175,418" fill="#6b6560"/>
+  <polygon points="430,428 425,418 435,418" fill="#6b6560"/>
+  <polygon points="530,428 525,418 535,418" fill="#6b6560"/>
+  <polygon points="790,428 785,418 795,418" fill="#6b6560"/>
+
+  <rect x="70" y="428" width="200" height="68" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="170" y="456" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="650">AP front · U6+</text>
+  <text x="170" y="476" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">10.40.10.11</text>
+
+  <rect x="330" y="428" width="200" height="68" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="430" y="456" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="650">AP stock · U6+</text>
+  <text x="430" y="476" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">10.40.10.12</text>
+
+  <rect x="530" y="428" width="160" height="68" rx="10" fill="#fff8eb" stroke="#e0c48a"/>
+  <text x="610" y="456" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="650">POS terminal</text>
+  <text x="610" y="476" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">VLAN 30</text>
+
+  <rect x="710" y="428" width="180" height="68" rx="10" fill="#fff8eb" stroke="#e0c48a"/>
+  <text x="800" y="456" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="650">POS printer</text>
+  <text x="800" y="476" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Lease still open</text>
+
+  <rect x="40" y="96" width="250" height="196" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="60" y="126" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="650">VLANs</text>
+  <text x="60" y="156" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">10 Staff</text>
+  <text x="60" y="176" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">10.40.10.0/24 · laptops, scanners</text>
+  <text x="60" y="206" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">20 Guest</text>
+  <text x="60" y="226" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">10.40.20.0/24 · isolated from POS</text>
+  <text x="60" y="256" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">30 POS</text>
+  <text x="60" y="276" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">10.40.30.0/24 · terminal, printer</text>
+
+  <rect x="670" y="96" width="250" height="196" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="690" y="126" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="650">Wi-Fi</text>
+  <text x="690" y="156" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Northline-Staff</text>
+  <text x="690" y="176" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">VLAN 10 · WPA2-Enterprise</text>
+  <text x="690" y="206" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Northline-Guest</text>
+  <text x="690" y="226" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">VLAN 20 · client isolation</text>
+  <text x="690" y="256" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Open issues</text>
+  <text x="690" y="276" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Guest drop after 18:00</text>
+</svg>

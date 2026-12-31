@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Client Site Handover MCP architecture</title>
+  <desc id="arch-desc">Claude Desktop talks to the local stdio server. Claude and ChatGPT cloud connectors reach the same server through an HTTPS tunnel and OAuth. The server reads site records and writes notes locally.</desc>
+  <rect width="960" height="560" fill="#f7f6f3"/>
+  <text x="40" y="42" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="650">How the handover server is connected</text>
+  <text x="40" y="68" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Claude and ChatGPT keep their own logins. This server only checks the owner passphrase, then serves the same site records.</text>
+
+  <rect x="40" y="96" width="200" height="78" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="140" y="128" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650">Claude Desktop</text>
+  <text x="140" y="150" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Local stdio</text>
+
+  <rect x="270" y="96" width="200" height="78" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="370" y="128" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650">Claude</text>
+  <text x="370" y="150" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Custom connector</text>
+
+  <rect x="500" y="96" width="200" height="78" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="600" y="128" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650">ChatGPT</text>
+  <text x="600" y="150" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Custom MCP server</text>
+
+  <rect x="730" y="96" width="190" height="78" rx="10" fill="#fff8eb" stroke="#e0c48a"/>
+  <text x="825" y="128" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650">Owner login</text>
+  <text x="825" y="150" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Passphrase only</text>
+
+  <path d="M370 174 V196 H460 V236" stroke="#6b6560" stroke-width="1.6" fill="none"/>
+  <path d="M600 174 V196 H460" stroke="#6b6560" stroke-width="1.6" fill="none"/>
+  <path d="M825 174 V250 H800 V356" stroke="#6b6560" stroke-width="1.6" fill="none"/>
+  <polygon points="800,356 795,346 805,346" fill="#6b6560"/>
+  <text x="832" y="268" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">OAuth</text>
+
+  <rect x="310" y="236" width="300" height="70" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="460" y="266" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650">HTTPS tunnel</text>
+  <text x="460" y="286" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">https://your-tunnel-host.example/mcp</text>
+
+  <path d="M140 174 V356" stroke="#6b6560" stroke-width="1.6" fill="none"/>
+  <text x="148" y="268" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">stdio</text>
+  <path d="M460 306 V356" stroke="#6b6560" stroke-width="1.6" fill="none"/>
+  <polygon points="140,356 135,346 145,346" fill="#6b6560"/>
+  <polygon points="460,356 455,346 465,346" fill="#6b6560"/>
+
+  <rect x="80" y="356" width="760" height="86" rx="12" fill="#1f2933"/>
+  <text x="460" y="392" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="650">Site handover MCP server</text>
+  <text x="460" y="416" text-anchor="middle" fill="#d5dbe1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">127.0.0.1:8000/mcp · tools, resources, prompts</text>
+
+  <path d="M250 442 V478" stroke="#6b6560" stroke-width="1.6" fill="none"/>
+  <path d="M460 442 V478" stroke="#6b6560" stroke-width="1.6" fill="none"/>
+  <path d="M670 442 V478" stroke="#6b6560" stroke-width="1.6" fill="none"/>
+  <polygon points="250,478 245,468 255,468" fill="#6b6560"/>
+  <polygon points="460,478 455,468 465,468" fill="#6b6560"/>
+  <polygon points="670,478 665,468 675,468" fill="#6b6560"/>
+
+  <rect x="130" y="478" width="240" height="62" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="250" y="504" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="650">Site records</text>
+  <text x="250" y="524" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">sites.json or SITE_HANDOVER_DATA</text>
+
+  <rect x="370" y="478" width="180" height="62" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="460" y="504" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="650">OAuth tokens</text>
+  <text x="460" y="524" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">var/oauth.json, local</text>
+
+  <rect x="580" y="478" width="180" height="62" rx="10" fill="#ffffff" stroke="#d5d0c8"/>
+  <text x="670" y="504" text-anchor="middle" fill="#1b1b1b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="650">Site notes</text>
+  <text x="670" y="524" text-anchor="middle" fill="#5c5852" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">var/notes.json, local</text>
+</svg>

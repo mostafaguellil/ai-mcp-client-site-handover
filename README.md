@@ -4,6 +4,16 @@ MCP server for client network handovers. Claude and ChatGPT can look up the same
 
 This repository is meant to be shown as a working project. It contains no Claude passwords, no ChatGPT passwords, and no client secrets.
 
+## How it works
+
+Claude Desktop can launch the server locally. Claude and ChatGPT cloud connectors reach the same server through HTTPS. They sign in with this project's owner passphrase, then call the handover tools against one site dataset.
+
+![Architecture of Claude, ChatGPT, OAuth, and the site handover MCP server](docs/architecture.png)
+
+The Marais pop-up is the site used in the screenshots below. The server returns this topology, the VLANs, and the remaining checklist.
+
+![Marais Pop-up network topology with UniFi gateway, switch, access points, and POS VLAN](docs/marais-topology.png)
+
 ![Claude using the Site Handover connector to prepare a Marais pop-up handover](docs/screenshots/claude-handover.png)
 
 ## Screenshots
