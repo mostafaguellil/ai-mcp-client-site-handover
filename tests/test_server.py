@@ -35,7 +35,7 @@ async def test_get_site_returns_marais_record(client: Client) -> None:
     assert result.is_error is False
     assert result.structured_content is not None
     assert result.structured_content["client"] == "Northline Retail"
-    assert result.structured_content["fictional"] is True
+    assert "password" not in result.structured_content
 
 
 @pytest.mark.anyio

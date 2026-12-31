@@ -163,7 +163,11 @@ class SiteStore:
         return [SiteNote.model_validate(note) for note in raw_notes]
 
     def _load_sites(self) -> list[SiteRecord]:
-        payload = json.loads(files("site_handover").joinpath("data/sites.json").read_text(encoding="utf-8"))
+        override = os.environ.get("SITE_HANDOVER_DATA")
+        if override:
+            payload = json.loads(Path(override).read_text(encoding="utf-8"))
+        else:
+            payload = json.loads(files("site_handover").joinpath("data/sites.json").read_text(encoding="utf-8"))
         return [SiteRecord.model_validate(site) for site in payload["sites"]]
 
     def _read_notes(self) -> dict[str, list[dict[str, str]]]:

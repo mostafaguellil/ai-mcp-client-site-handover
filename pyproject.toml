@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-mcp-client-site-handover"
-version = "0.1.0"
-description = "AI MCP server for fictional client network handovers."
+version = "0.2.0"
+description = "AI MCP server for client network handovers, with Claude and ChatGPT connectors."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
   "mcp[cli]>=2,<3",
+  "python-dotenv>=1.0",
 ]
 
 [project.optional-dependencies]

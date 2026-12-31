@@ -75,7 +75,6 @@ class SiteRecord(BaseModel):
     open_issues: list[str]
     checklist: list[ChecklistItem]
     notes: list[SiteNote] = Field(default_factory=list)
-    fictional: bool = True
 
 
 class ChecklistResult(BaseModel):

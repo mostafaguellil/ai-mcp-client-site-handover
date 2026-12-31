@@ -10,7 +10,7 @@ def store(tmp_path: Path) -> SiteStore:
     return SiteStore(notes_path=tmp_path / "notes.json")
 
 
-def test_lists_three_fictional_sites(store: SiteStore) -> None:
+def test_lists_three_sites(store: SiteStore) -> None:
     listing = store.list_sites()
     assert [site.id for site in listing.sites] == [
         "northline-marais",

@@ -54,7 +54,7 @@
       ],
       "ssids": [
         {"name": "Lumiere-Office", "vlan_id": 10, "security": "WPA2-PSK", "notes": "Staff devices"},
-        {"name": "Lumiere-Guest", "vlan_id": 20, "security": "WPA2-PSK", "notes": "Captive portal disabled for the demo"}
+        {"name": "Lumiere-Guest", "vlan_id": 20, "security": "WPA2-PSK", "notes": "Captive portal disabled"}
       ],
       "devices": [
         {"name": "ctl-lyon", "role": "controller", "model": "Omada Software Controller", "management_ip": "10.52.10.10"},
